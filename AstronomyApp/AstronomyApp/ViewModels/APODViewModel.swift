@@ -33,7 +33,7 @@ class APODViewModel: ObservableObject {
     
     /// Loads APOD for today
     func loadCurrentAPOD() {
-        loadAPOD(for: Date().formatted(date: .numeric, time: .omitted))
+        loadAPOD(for: DateValidator.formatDate(Date()))
     }
     
     /// Loads APOD for a specific date
