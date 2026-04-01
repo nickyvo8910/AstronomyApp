@@ -23,6 +23,22 @@ struct APODResponse: Codable {
         case serviceVersion = "service_version"
     }
     
+    /// Validates that all required fields are present and non-empty
+    func validate() throws {
+        if date.trimmingCharacters(in: .whitespaces).isEmpty {
+            throw APODError.missingRequiredField("date")
+        }
+        if title.trimmingCharacters(in: .whitespaces).isEmpty {
+            throw APODError.missingRequiredField("title")
+        }
+        if mediaType.trimmingCharacters(in: .whitespaces).isEmpty {
+            throw APODError.missingRequiredField("media_type")
+        }
+        if !isVideo && url?.trimmingCharacters(in: .whitespaces).isEmpty != false {
+            throw APODError.missingRequiredField("url for image")
+        }
+    }
+    
     /// Returns the appropriate URL for display (HD if available, otherwise standard)
     var displayURL: URL? {
         if let hdURL = hdurl, !hdURL.isEmpty {
