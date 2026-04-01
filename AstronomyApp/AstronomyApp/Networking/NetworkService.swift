@@ -24,13 +24,24 @@ actor NetworkService: NetworkServiceProtocol {
     ///   - apiKey: NASA API key from https://api.nasa.gov
     /// - Returns: APODResponse containing APOD data
     func fetchAPOD(date: String? = nil, apiKey: String) async throws -> APODResponse {
+        // Validate API key
+        if apiKey.trimmingCharacters(in: .whitespaces).isEmpty {
+            throw APODError.apiKeyInvalid
+        }
+        
         var urlComponents = URLComponents(string: Constants.nasaBaseURL)
         var queryItems: [URLQueryItem] = [
             URLQueryItem(name: "api_key", value: apiKey)
         ]
         
         if let date = date {
-            queryItems.append(URLQueryItem(name: "date", value: date))
+            // Validate date format and range
+            switch DateValidator.validateDateString(date) {
+            case .failure(let error):
+                throw error
+            case .success:
+                queryItems.append(URLQueryItem(name: "date", value: date))
+            }
         }
         
         urlComponents?.queryItems = queryItems
@@ -55,11 +66,13 @@ actor NetworkService: NetworkServiceProtocol {
             case 200:
                 break // Success
             case 400:
-                throw APODError.invalidDate
+                throw APODError.invalidDate("Invalid date format")
             case 401, 403:
-                throw APODError.networkError(NSError(domain: "HTTP", code: httpResponse.statusCode, userInfo: [NSLocalizedDescriptionKey: "Unauthorized - Invalid API key"]))
+                throw APODError.apiKeyInvalid
             case 404:
-                throw APODError.networkError(NSError(domain: "HTTP", code: 404, userInfo: [NSLocalizedDescriptionKey: "APOD not found for this date"]))
+                throw APODError.invalidDate("APOD not found for this date")
+            case 429:
+                throw APODError.rateLimited
             case 500...599:
                 throw APODError.networkError(NSError(domain: "HTTP", code: httpResponse.statusCode, userInfo: [NSLocalizedDescriptionKey: "Server error"]))
             default:
@@ -75,7 +88,10 @@ actor NetworkService: NetworkServiceProtocol {
             
             do {
                 let apodResponse = try decoder.decode(APODResponse.self, from: data)
+                try apodResponse.validate()
                 return apodResponse
+            } catch let error as APODError {
+                throw error
             } catch {
                 throw APODError.decodingError(error)
             }
