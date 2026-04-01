@@ -12,9 +12,13 @@ enum APODError: LocalizedError {
     case invalidURL
     case invalidResponse
     case decodingError(Error)
-    case invalidDate
+    case invalidDate(String?)
+    case dateOutOfRange
     case noData
-    case unknown
+    case missingRequiredField(String)
+    case apiKeyInvalid
+    case rateLimited
+    case unknown(String?)
     
     var errorDescription: String? {
         switch self {
@@ -24,25 +28,37 @@ enum APODError: LocalizedError {
             return "Invalid URL provided"
         case .invalidResponse:
             return "Invalid response from server"
-        case .decodingError:
-            return "Failed to parse data from server"
-        case .invalidDate:
-            return "Invalid date. APOD is available from June 16, 1995 onwards"
+        case .decodingError(let error):
+            return "Failed to parse data: \(error.localizedDescription)"
+        case .invalidDate(let reason):
+            return "Invalid date\(reason.map { ": \($0)" } ?? "")"
+        case .dateOutOfRange:
+            return "Date is outside APOD availability range"
         case .noData:
             return "No data received from server"
-        case .unknown:
-            return "An unknown error occurred"
+        case .missingRequiredField(let field):
+            return "Missing required field: \(field)"
+        case .apiKeyInvalid:
+            return "API key is invalid or not configured"
+        case .rateLimited:
+            return "Too many requests. Please wait a moment and try again"
+        case .unknown(let message):
+            return message ?? "An unknown error occurred"
         }
     }
     
     var recoverySuggestion: String? {
         switch self {
         case .networkError:
-            return "Please check your internet connection and try again"
-        case .invalidDate:
-            return "Please select a date from June 16, 1995 onwards"
+            return "Check your internet connection and try again"
+        case .invalidDate, .dateOutOfRange:
+            return "Select a date from June 16, 1995 onwards"
+        case .apiKeyInvalid:
+            return "Configure a valid NASA API key"
+        case .rateLimited:
+            return "Wait a moment before requesting again"
         default:
-            return "Please try again later"
+            return "Try again later"
         }
     }
 }
