@@ -18,13 +18,13 @@ struct BrowseAPODView: View {
                     DatePicker(
                         "Select Date",
                         selection: $selectedDate,
-                        in: apodStartDate...Date(),
+                        in: DateValidator.apodStartDate...Date(),
                         displayedComponents: .date
                     )
                     .datePickerStyle(.graphical)
                     .padding()
                     .onChange(of: selectedDate) { oldValue, newValue in
-                        let dateString = newValue.formatted(date: .numeric, time: .omitted)
+                        let dateString = DateValidator.formatDate(newValue)
                         viewModel.loadAPOD(for: dateString)
                     }
                     
@@ -34,7 +34,7 @@ struct BrowseAPODView: View {
                         ProgressView("Loading APOD...")
                     } else if let error = viewModel.error {
                         ErrorView(error: error, retryAction: {
-                            let dateString = selectedDate.formatted(date: .numeric, time: .omitted)
+                            let dateString = DateValidator.formatDate(selectedDate)
                             viewModel.loadAPOD(for: dateString)
                         })
                     } else {
@@ -55,16 +55,4 @@ struct BrowseAPODView: View {
             .navigationBarTitleDisplayMode(.inline)
         }
     }
-    
-    private var apodStartDate: Date {
-        var components = DateComponents()
-        components.year = 1995
-        components.month = 6
-        components.day = 16
-        return Calendar.current.date(from: components) ?? Date()
-    }
-}
-
-#Preview {
-    BrowseAPODView()
 }
