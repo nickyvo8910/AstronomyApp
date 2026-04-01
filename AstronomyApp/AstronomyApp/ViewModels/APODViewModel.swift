@@ -70,7 +70,7 @@ class APODViewModel: ObservableObject {
                 await loadFromCache(for: dateString, error: error)
             } catch {
                 // Unknown error
-                await loadFromCache(for: dateString, error: .unknown)
+                await loadFromCache(for: dateString, error: .unknown("\(error)"))
             }
         }
     }
@@ -84,7 +84,7 @@ class APODViewModel: ObservableObject {
                 self.imageData = nil
                 self.error = nil
             } catch {
-                self.error = .unknown
+                self.error = .unknown("\(error)")
             }
         }
     }
