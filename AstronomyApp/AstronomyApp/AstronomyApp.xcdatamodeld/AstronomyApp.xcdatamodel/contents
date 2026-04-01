@@ -1,9 +1,19 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="1" systemVersion="11A491" minimumToolsVersion="Automatic" sourceLanguage="Swift" usedWithCloudKit="false" userDefinedModelVersionIdentifier="">
-    <entity name="Item" representedClassName="Item" syncable="YES" codeGenerationType="class">
-        <attribute name="timestamp" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="1" systemVersion="11A491" minimumToolsVersion="Automatic" sourceLanguage="Swift" usedWithCloudKit="false" userUserDefinedModelVersionIdentifier="">
+    <entity name="APODItem" representedClassName="APODItem" syncable="YES" codeGenerationType="class">
+        <attribute name="cachedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="copyright" optional="YES" attributeType="String"/>
+        <attribute name="date" attributeType="String"/>
+        <attribute name="explanation" attributeType="String"/>
+        <attribute name="imageData" optional="YES" attributeType="Binary" allowsExternalBinaryDataStorage="YES"/>
+        <attribute name="imageUrl" optional="YES" attributeType="String"/>
+        <attribute name="isVideo" attributeType="Boolean" usesScalarValueType="YES" defaultValueString="NO"/>
+        <attribute name="mediaType" attributeType="String" defaultValueString="image"/>
+        <attribute name="title" attributeType="String"/>
+        <attribute name="videoUrl" optional="YES" attributeType="String"/>
+        <constraint name="uniqueDateConstraint" uniquenessConstraints="date"/>
     </entity>
     <elements>
-        <element name="Item" positionX="-63" positionY="-18" width="128" height="44"/>
+        <element name="APODItem" positionX="-63" positionY="-18" width="128" height="209"/>
     </elements>
 </model>
