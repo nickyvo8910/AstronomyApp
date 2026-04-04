@@ -9,6 +9,7 @@ import SwiftUI
 
 struct CurrentAPODView: View {
     @StateObject private var viewModel = APODViewModel()
+    @Environment(\.horizontalSizeClass) var sizeClass
     
     var body: some View {
         NavigationStack {
@@ -42,6 +43,7 @@ struct CurrentAPODView: View {
                 }
             }
         }
+        .preferredColorScheme(nil)
     }
 }
 

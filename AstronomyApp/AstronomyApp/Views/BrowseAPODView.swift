@@ -10,6 +10,7 @@ import SwiftUI
 struct BrowseAPODView: View {
     @StateObject private var viewModel = APODViewModel()
     @State private var selectedDate = Date()
+    @Environment(\.horizontalSizeClass) var sizeClass
     
     var body: some View {
         NavigationStack {
@@ -54,5 +55,6 @@ struct BrowseAPODView: View {
             .navigationTitle("Browse APOD")
             .navigationBarTitleDisplayMode(.inline)
         }
+        .preferredColorScheme(nil)
     }
 }

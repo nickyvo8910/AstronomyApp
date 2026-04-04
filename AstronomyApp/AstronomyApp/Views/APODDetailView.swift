@@ -63,6 +63,7 @@ struct APODDetailView: View {
                             .foregroundColor(.secondary)
                         Text(copyright)
                             .font(.caption)
+                            .lineLimit(nil)
                     }
                     .padding(.horizontal)
                     .padding(.vertical, 8)
