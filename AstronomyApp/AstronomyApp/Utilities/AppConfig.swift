@@ -10,21 +10,18 @@ import Foundation
 /// Centralized configuration for the app
 struct AppConfig {
     // NASA APOD API Configuration
-    /// Get API key from build settings or environment - default is placeholder for development
+    /// API key from Info.plist or environment variable
     static let nasaAPIKey: String = {
-        // First, try to get from Info.plist (set via build settings)
         if let key = Bundle.main.infoDictionary?["NASA_API_KEY"] as? String,
            !key.isEmpty {
             return key
         }
         
-        // Fall back to environment variable
         if let key = ProcessInfo.processInfo.environment["NASA_API_KEY"],
            !key.isEmpty {
             return key
         }
         
-        // For development/testing, use placeholder
         return "DEMO_KEY"
     }()
     

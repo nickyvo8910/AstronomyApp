@@ -1,43 +1,51 @@
 # AstronomyApp Setup Guide
 
-## Building the App
+## Prerequisites
 
-### Prerequisites
-- Xcode 26.2 or later
-- iOS 26.2+ deployment target
+- Xcode 16.0 or later
+- iOS 18.0+ deployment target
 - Swift 6
+- NASA API key ([get one here](https://api.nasa.gov))
 
-### API Key Configuration
+## API Key Configuration
 
-The app uses NASA's Astronomy Picture of the Day (APOD) API. You must configure an API key to use the app:
+The app reads the NASA API key in the following priority order:
 
-#### Option 1: Environment Variable (Recommended)
+1. **Environment variable** (recommended): `NASA_API_KEY`
+2. **Build settings** / Info.plist: `NASA_API_KEY`
+3. **Fallback**: `DEMO_KEY` (rate-limited public key)
+
+### Development Setup
+
 ```bash
-export NASA_API_KEY="your_api_key_here"
+# Set environment variable
+export NASA_API_KEY="your_key_here"
+
+# Or set it directly in current shell for a single build
+NASA_API_KEY="your_key_here" xcodebuild -project AstronomyApp/AstronomyApp.xcodeproj -scheme AstronomyApp build
 ```
 
-#### Option 2: Build Settings
-Add to your Xcode build settings:
+### Xcode Build Settings
+
+Alternatively, add to your Xcode build settings:
 ```
 NASA_API_KEY = your_api_key_here
 ```
 
-#### Option 3: Info.plist
-Add key `NASA_API_KEY` to Info.plist
+## Building
 
-### Getting an API Key
-1. Visit [https://api.nasa.gov](https://api.nasa.gov)
-2. Sign up for a free API key
-3. Use the key in one of the methods above
-
-### Building
 ```bash
-xcodebuild -project AstronomyApp/AstronomyApp.xcodeproj -scheme AstronomyApp build
+# Build for simulator
+xcodebuild -project AstronomyApp/AstronomyApp.xcodeproj -scheme AstronomyApp -destination 'platform=iOS Simulator,name=iPhone 15'
+
+# Build for device
+xcodebuild -project AstronomyApp/AstronomyApp.xcodeproj -scheme AstronomyApp -destination generic/platform=iOS
 ```
 
-### Running Tests
+## Running Tests
+
 ```bash
-xcodebuild -project AstronomyApp/AstronomyApp.xcodeproj -scheme AstronomyApp test
+xcodebuild -project AstronomyApp/AstronomyApp.xcodeproj -scheme AstronomyApp test -destination 'platform=iOS Simulator,name=iPhone 15'
 ```
 
 ## Features
