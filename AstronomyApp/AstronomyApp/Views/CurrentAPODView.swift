@@ -18,6 +18,7 @@ struct CurrentAPODView: View {
                     APODDetailView(apod: apod, imageData: viewModel.imageData)
                 } else if viewModel.isLoading {
                     ProgressView("Loading today's APOD...")
+                        .accessibilityLabel("Loading")
                 } else if let error = viewModel.error {
                     ErrorView(error: error, retryAction: {
                         viewModel.loadCurrentAPOD()
@@ -25,6 +26,7 @@ struct CurrentAPODView: View {
                 } else {
                     Text("No APOD loaded")
                         .foregroundColor(.secondary)
+                        .accessibilityLabel("No astronomy picture loaded")
                 }
             }
             .navigationTitle("Today's APOD")
@@ -35,6 +37,8 @@ struct CurrentAPODView: View {
                         Image(systemName: "arrow.clockwise")
                     }
                     .disabled(viewModel.isLoading)
+                    .accessibilityLabel("Refresh")
+                    .accessibilityHint("Reload today's astronomy picture")
                 }
             }
             .onAppear {

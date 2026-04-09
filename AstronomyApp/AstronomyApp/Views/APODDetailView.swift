@@ -21,6 +21,7 @@ struct APODDetailView: View {
                     Label(apod.date, systemImage: "calendar")
                         .font(.caption)
                         .foregroundColor(.secondary)
+                        .accessibilityLabel("Date: \(apod.date)")
                 }
                 .padding(.horizontal)
                 
@@ -30,16 +31,20 @@ struct APODDetailView: View {
                     .fontWeight(.bold)
                     .lineLimit(nil)
                     .padding(.horizontal)
+                    .accessibilityLabel("Title: \(apod.title)")
                 
                 // Image or Video
                 if apod.isVideo {
                     VideoPlayerView(videoURL: apod.videoURL)
+                        .accessibilityLabel("Video player")
+                        .accessibilityHint("Play astronomy video of the day")
                 } else {
                     if let imageData = imageData, let uiImage = UIImage(data: imageData) {
                         Image(uiImage: uiImage)
                             .resizable()
                             .scaledToFit()
                             .accessibilityLabel("Astronomy picture of the day")
+                            .accessibilityHint(apod.title)
                     } else if let displayURL = apod.displayURL {
                         AsyncImageView(url: displayURL)
                     } else {
@@ -49,6 +54,7 @@ struct APODDetailView: View {
                             .frame(maxWidth: .infinity)
                             .frame(height: 300)
                             .background(Color(.systemGray6))
+                            .accessibilityLabel("No image available")
                     }
                 }
                 
@@ -61,9 +67,11 @@ struct APODDetailView: View {
                         Label("Credit", systemImage: "person.fill")
                             .font(.caption)
                             .foregroundColor(.secondary)
+                            .accessibilityLabel("Image credit")
                         Text(copyright)
                             .font(.caption)
                             .lineLimit(nil)
+                            .accessibilityLabel(copyright)
                     }
                     .padding(.horizontal)
                     .padding(.vertical, 8)
@@ -76,9 +84,11 @@ struct APODDetailView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Explanation")
                         .font(.headline)
+                        .accessibilityAddTraits(.isHeader)
                     Text(apod.explanation)
                         .font(.body)
                         .lineLimit(nil)
+                        .accessibilityLabel("Explanation: \(apod.explanation)")
                 }
                 .padding()
                 
@@ -108,6 +118,7 @@ struct AsyncImageView: View {
                     .accessibilityLabel("Astronomy picture of the day")
             } else if isLoading {
                 ProgressView()
+                    .accessibilityLabel("Loading image")
             } else if error != nil {
                 VStack(spacing: 12) {
                     Image(systemName: "exclamationmark.triangle.fill")
@@ -118,9 +129,12 @@ struct AsyncImageView: View {
                 .foregroundColor(.orange)
                 .frame(height: 300)
                 .background(Color(.systemGray6))
+                .accessibilityLabel("Image failed to load")
+                .accessibilityHint("Please try again later")
             } else {
                 Color(.systemGray6)
                     .frame(height: 300)
+                    .accessibilityLabel("Image placeholder")
             }
         }
         .onAppear {
