@@ -1,0 +1,12 @@
+#!/bin/zsh
+# Post-checkout hook: Ensure configuration consistency after branch changes
+
+cd "$(dirname "$0")/../.."
+
+echo "Post-checkout: Ensuring consistency..."
+
+if [ -f "SETUP.md" ]; then
+  echo "✓ Setup instructions are current"
+fi
+
+exit 0

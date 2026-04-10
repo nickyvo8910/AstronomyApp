@@ -2,6 +2,19 @@
 
 A native iOS app displaying NASA's Astronomy Picture of the Day (APOD) with offline caching, built with Swift 6 and SwiftUI.
 
+## Project Setup
+
+First time use of this project requires running the setup script:
+
+```bash
+./scripts/process.sh
+```
+
+This script will:
+- Check for swift-format installation
+- Configure git hooks to enforce code formatting
+- Set up the development environment
+
 ## Features
 
 ### Core Features
@@ -27,35 +40,43 @@ A native iOS app displaying NASA's Astronomy Picture of the Day (APOD) with offl
 - Xcode 16.0 or later  
 - iOS 18.0+ deployment target  
 - Swift 6  
+- swift-format (install via `brew install swift-format`)
 - NASA API key (free from [https://api.nasa.gov](https://api.nasa.gov))  
 
-## Setup
+## Configuration
 
-### 1. Get a NASA API Key
+### NASA API Key
 
-Visit [https://api.nasa.gov](https://api.nasa.gov) and register for a free API key.
+The app reads the API key in priority order:
 
-### 2. Configure the API Key
+1. **Environment variable**: `NASA_API_KEY`
+2. **Build settings** / Info.plist: `NASA_API_KEY`
+3. **Fallback**: `DEMO_KEY` (rate-limited public key for development)
 
-Choose one of these methods:
+#### Development Setup
 
-**Option A: Environment Variable (Recommended for CI/CD)**
 ```bash
 export NASA_API_KEY="your_key_here"
+./scripts/process.sh
+xcodebuild -project AstronomyApp/AstronomyApp.xcodeproj -scheme AstronomyApp build
 ```
 
-**Option B: Xcode Build Settings**
-Add to your Xcode build settings under Target → Build Settings:
+#### Xcode Build Settings
+
+Add to Target → Build Settings:
 ```
-NASA_API_KEY = your_key_here
+NASA_API_KEY = your_api_key_here
 ```
 
-**Option C: Development Fallback**
-The app uses `DEMO_KEY` if no key is configured (rate-limited public access).
-
-### 3. Build and Run
+## Build & Test
 
 ```bash
+# Format code
+./scripts/format.sh
+
+# Lint code
+./scripts/lint.sh
+
 # Build for simulator
 xcodebuild -project AstronomyApp/AstronomyApp.xcodeproj \
   -scheme AstronomyApp \
@@ -65,6 +86,28 @@ xcodebuild -project AstronomyApp/AstronomyApp.xcodeproj \
 xcodebuild -project AstronomyApp/AstronomyApp.xcodeproj \
   -scheme AstronomyApp test \
   -destination 'platform=iOS Simulator,name=iPhone 17'
+```
+
+## Code Quality
+
+Swift code is automatically formatted via git pre-commit hook:
+
+- **2-space indentation** (configured in `.swift-format`)
+- **120-character line length**
+- **Organized imports**
+- **No trailing semicolons**
+- **Proper access control**
+
+### Formatting Workflow
+
+1. Edit Swift files
+2. `git add file.swift`
+3. `git commit` - pre-commit hook automatically formats staged files
+4. Push to repository
+
+To skip hooks for a specific commit:
+```bash
+git commit --no-verify
 ```
 
 ## Architecture
@@ -229,18 +272,26 @@ AstronomyApp/
 │   └── AstronomyAppApp.swift  # App entry point
 ├── AstronomyAppTests/         # Unit tests
 ├── AstronomyAppUITests/       # UI tests
+├── scripts/                   # Build and formatting scripts
+├── hooks/                     # Git hooks
 └── AstronomyApp.xcodeproj     # Xcode project
 ```
 
 ### Code Style
-- Follows Swift API Design Guidelines  
-- MARK: comments for logical grouping  
-- Comprehensive error handling  
-- Documentation for public APIs  
 
-## License
+Code follows swift-format configuration defined in `.swift-format`:
+- 2-space indentation
+- 120-character line length
+- Organized imports
+- MARK: comments for logical grouping
+- Comprehensive documentation
 
-This project is provided for JP Morgan Chase's internal evaluation purposes.
+Use the formatting scripts to maintain consistency:
+```bash
+./scripts/format.sh              # Format all files
+./scripts/format.sh file.swift   # Format specific file
+./scripts/lint.sh                # Check formatting
+```
 
 ## Resources
 
@@ -248,3 +299,4 @@ This project is provided for JP Morgan Chase's internal evaluation purposes.
 - **Swift Concurrency** - [https://developer.apple.com/swift/concurrency](https://developer.apple.com/swift/concurrency)  
 - **SwiftUI** - [https://developer.apple.com/SwiftUI](https://developer.apple.com/SwiftUI)  
 - **Core Data** - [https://developer.apple.com/core-data](https://developer.apple.com/core-data)
+- **swift-format** - [https://github.com/apple/swift-format](https://github.com/apple/swift-format)
